@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বাছাই বাজার</title>
+<style>
+:root{color-scheme:light;--bg:#f2f6f5;--ink:#14302c;--card:#fff;--accent:#0b6e63;--on:#fff;--line:#c9d9d5}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1d1b;--ink:#e6f1ee;--card:#172b28;--accent:#5fd0bd;--on:#06211d;--line:#2b4540}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans Bengali",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px}
+h1{font-size:2rem;margin:8px 0}
+input{width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+article{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-bottom:1px solid var(--line);padding:14px}
+h2{font-size:1.05rem;margin:0}
+p{margin:4px 0}
+a{background:var(--accent);color:var(--on);padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
+footer{font-size:.85rem;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>বাছাই বাজার</h1>
+<p>কাজের জিনিস, বেছে সাজানো।</p>
+<input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন" aria-label="প্রোডাক্ট খুঁজুন">
+<section id="list"></section>
+<footer>
+<p>As an Amazon Associate I earn from qualifying purchases.</p>
+<p>এই সাইটের কিছু লিংক থেকে কেনাকাটা করলে আমরা কমিশন পেতে পারি। আপনার দামে কোনো বাড়তি খরচ যোগ হয় না।</p>
+</footer>
+</main>
+<script>
+// এখানে আপনার প্রোডাক্ট যোগ করুন। link-এ নিজের অ্যাফিলিয়েট লিংক বসান।
+const products = [
+  {name:"প্রোডাক্ট ১ (বই)", note:"কেন ভালো, এক লাইনে লিখুন", link:""},
+  {name:"প্রোডাক্ট ২ (রান্নাঘর)", note:"কেন ভালো, এক লাইনে লিখুন", link:""},
+  {name:"প্রোডাক্ট ৩ (মোবাইল কভার)", note:"কেন ভালো, এক লাইনে লিখুন", link:""}
+];
+const list = document.getElementById("list");
+function show(term){
+  list.textContent = "";
+  products.filter(p => p.name.toLowerCase().includes(term.toLowerCase())).forEach(p => {
+    const row = document.createElement("article"), info = document.createElement("div");
+    const h = document.createElement("h2"), n = document.createElement("p");
+    h.textContent = p.name; n.textContent = p.note; info.append(h, n); row.append(info);
+    if (p.link) {
+      const a = document.createElement("a");
+      a.href = p.link; a.textContent = "দাম দেখুন"; a.target = "_blank"; a.rel = "sponsored noopener";
+      row.append(a);
+    }
+    list.append(row);
+  });
+  if (!list.children.length) list.textContent = "কিছু পাওয়া যায়নি। অন্য নাম লিখে খুঁজুন।";
+}
+document.getElementById("q").addEventListener("input", e => show(e.target.value));
+show("");
+</script>
+</body>
+</html>
